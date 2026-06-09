@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy — Year 7 Science</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+
+:root {
+  --chemical: #f97316;
+  --kinetic: #3b82f6;
+  --grav: #22c55e;
+  --thermal: #ef4444;
+  --sound: #8b5cf6;
+  --light: #eab308;
+  --elastic: #ec4899;
+  --nuclear: #06b6d4;
+  --electric: #6366f1;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#fafaf8;color:#1a1a2e;min-height:100vh;overflow-x:hidden}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);
+  padding:2.5rem 1.5rem 2rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'⚡';
+  position:absolute;top:-20px;left:5%;font-size:120px;opacity:.06;transform:rotate(-15deg);
+}
+.hero::after{
+  content:'🔥';
+  position:absolute;bottom:-20px;right:5%;font-size:120px;opacity:.06;transform:rotate(10deg);
+}
+.hero h1{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2rem,6vw,3.5rem);
+  color:#fff;
+  text-shadow:0 0 30px rgba(251,191,36,.4);
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+.hero .sub{font-size:1rem;color:#94a3b8;margin-bottom:18px}
+.hero .pill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hero .pill{background:rgba(255,255,255,.1);backdrop-filter:blur(4px);color:#e2e8f0;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.15)}
+
+/* ── NAV TABS ── */
+.tabs{display:flex;background:#fff;border-bottom:2px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.07);overflow-x:auto}
+.tab{flex:1;min-width:110px;padding:14px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;border:none;background:transparent;cursor:pointer;color:#64748b;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.tab:hover{color:#1a1a2e;background:#f8fafc}
+.tab.on{color:#f97316;border-bottom-color:#f97316;background:#fff9f5}
+
+/* ── PAGES ── */
+.pg{display:none;padding:1.5rem 1rem 3rem;max-width:920px;margin:0 auto;animation:fadeIn .3s ease}
+.pg.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION TITLES ── */
+.section-title{font-family:'Fredoka One',cursive;font-size:1.6rem;color:#1a1a2e;margin-bottom:6px;margin-top:28px}
+.section-title:first-child{margin-top:0}
+.section-sub{font-size:14px;color:#64748b;margin-bottom:18px}
+
+/* ── ENERGY CARDS GRID ── */
+.energy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.e-card{
+  border-radius:16px;padding:1.4rem 1.2rem;color:#fff;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  border:none;text-align:left;font-family:'Nunito',sans-serif;
+}
+.e-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.e-card .emoji{font-size:2.4rem;margin-bottom:10px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.e-card h3{font-size:15px;font-weight:900;margin-bottom:5px;font-family:'Fredoka One',cursive;letter-spacing:.3px}
+.e-card p{font-size:12px;opacity:.88;line-height:1.45}
+.e-card::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,.1);border-radius:50%}
+
+.e-card.chemical{background:linear-gradient(135deg,#ea6c04,#f97316)}
+.e-card.kinetic{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.e-card.grav{background:linear-gradient(135deg,#15803d,#22c55e)}
+.e-card.thermal{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.e-card.sound{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+.e-card.light{background:linear-gradient(135deg,#a16207,#eab308)}
+.e-card.elastic{background:linear-gradient(135deg,#be185d,#ec4899)}
+.e-card.nuclear{background:linear-gradient(135deg,#0e7490,#06b6d4)}
+.e-card.electric{background:linear-gradient(135deg,#4338ca,#6366f1)}
+
+/* ── ENERGY MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.on{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:2rem;position:relative;animation:popIn .25s ease}
+@keyframes popIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-close{position:absolute;top:14px;right:14px;font-size:22px;border:none;background:none;cursor:pointer;color:#64748b;line-height:1;padding:4px}
+.modal-emoji{font-size:3.5rem;margin-bottom:10px;display:block;text-align:center}
+.modal-title{font-family:'Fredoka One',cursive;font-size:1.6rem;text-align:center;margin-bottom:12px}
+.modal-def{font-size:14px;color:#374151;line-height:1.65;margin-bottom:14px;text-align:center}
+.modal-examples{background:#f8fafc;border-radius:12px;padding:14px 16px}
+.modal-examples h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:8px}
+.ex-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ex-list li{font-size:13px;color:#374151;display:flex;align-items:center;gap:8px}
+.ex-list li::before{content:'✓';font-weight:900;font-size:12px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;background:#22c55e}
+
+/* ── TRANSFER DIAGRAMS ── */
+.transfer-section{margin-bottom:30px}
+.transfer-title{font-size:15px;font-weight:800;color:#374151;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.transfer-title .icon{font-size:1.3rem}
+
+/* Sankey-style arrow diagram */
+.sankey{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.e-box{
+  padding:10px 14px;border-radius:10px;font-size:13px;font-weight:800;color:#fff;
+  text-align:center;min-width:90px;white-space:nowrap;position:relative;
+}
+.arrow-connector{display:flex;align-items:center;gap:0;flex-direction:column;font-size:22px;color:#94a3b8;flex-shrink:0;min-width:36px}
+.arrow-label{font-size:10px;font-weight:700;color:#94a3b8;text-align:center;margin-top:2px}
+.arrow-sym{line-height:1}
+
+.e-box.chemical{background:linear-gradient(135deg,#ea6c04,#f97316)}
+.e-box.kinetic{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.e-box.grav{background:linear-gradient(135deg,#15803d,#22c55e)}
+.e-box.thermal{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.e-box.sound{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+.e-box.light{background:linear-gradient(135deg,#a16207,#eab308)}
+.e-box.elastic{background:linear-gradient(135deg,#be185d,#ec4899)}
+.e-box.nuclear{background:linear-gradient(135deg,#0e7490,#06b6d4)}
+.e-box.electric{background:linear-gradient(135deg,#4338ca,#6366f1)}
+.e-box.mixed{background:linear-gradient(135deg,#374151,#6b7280)}
+
+.transfer-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.transfer-note{font-size:12px;color:#64748b;margin-top:8px;line-height:1.5;background:#f8fafc;border-radius:8px;padding:8px 12px;border-left:3px solid #e2e8f0}
+
+/* SPLIT DIAGRAM (useful/wasted) */
+.split-diag{display:flex;align-items:stretch;gap:0;margin:10px 0}
+.split-input{
+  padding:12px 16px;border-radius:12px 0 0 12px;font-size:13px;font-weight:800;color:#fff;
+  display:flex;align-items:center;gap:6px;min-width:80px;justify-content:center;
+}
+.split-arrow{background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:20px;color:#94a3b8;width:32px;flex-shrink:0}
+.split-outputs{display:flex;flex-direction:column;flex:1;gap:0}
+.split-out{padding:10px 16px;font-size:13px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px}
+.split-out:first-child{border-radius:0 12px 0 0;border-bottom:2px solid rgba(255,255,255,.3)}
+.split-out:last-child{border-radius:0 0 12px 0}
+.split-out.useful{background:linear-gradient(90deg,#15803d,#22c55e)}
+.split-out.wasted{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.useful-label{font-size:10px;font-weight:700;opacity:.85;margin-left:4px}
+
+/* CONSERVATION BOX */
+.conservation-box{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:1.5rem 1.8rem;color:#fff;margin-bottom:24px;text-align:center}
+.conservation-box .law{font-family:'Fredoka One',cursive;font-size:1.3rem;color:#fbbf24;margin-bottom:8px}
+.conservation-box p{font-size:14px;color:#cbd5e1;line-height:1.6}
+
+/* BUILD-A-DIAGRAM */
+.builder{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:1.4rem;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.builder h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:14px;color:#1a1a2e}
+.scenario-sel{width:100%;padding:10px 14px;border:2px solid #e5e7eb;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;color:#374151;background:#f8fafc;cursor:pointer;margin-bottom:14px}
+.scenario-sel:focus{outline:none;border-color:#f97316}
+.diagram-display{min-height:80px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:14px;background:#f8fafc;border-radius:10px;border:2px dashed #e2e8f0}
+
+/* QUIZ */
+.quiz-q{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.quiz-q .q-num{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:6px}
+.quiz-q .q-text{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:12px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  padding:10px 14px;border:2px solid #e5e7eb;border-radius:10px;
+  font-size:13px;font-weight:700;background:#f8fafc;color:#374151;
+  cursor:pointer;font-family:'Nunito',sans-serif;text-align:left;
+  transition:all .15s;
+}
+.opt:hover:not(:disabled){background:#fff9f5;border-color:#f97316;color:#ea580c}
+.opt:disabled{cursor:default}
+.opt.correct{background:#f0fdf4;border-color:#86efac;color:#166534}
+.opt.wrong{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.opt.show-correct{background:#f0fdf4;border-color:#86efac;color:#166534}
+.q-feedback{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5;display:none}
+.q-feedback.on{display:block}
+.q-feedback.ok{background:#f0fdf4;color:#166534;border-left:3px solid #22c55e}
+.q-feedback.bad{background:#fef2f2;color:#991b1b;border-left:3px solid #ef4444}
+
+.score-banner{text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;border-radius:16px;padding:1.6rem;margin-top:20px;display:none}
+.score-banner.on{display:block}
+.score-banner .score-num{font-family:'Fredoka One',cursive;font-size:3rem;color:#fbbf24}
+.score-banner .score-msg{font-size:14px;color:#94a3b8;margin-top:6px}
+
+.btn{padding:10px 24px;font-size:14px;font-weight:800;border:none;border-radius:10px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s}
+.btn-orange{background:#f97316;color:#fff}
+.btn-orange:hover{background:#ea6c04}
+.btn-blue{background:#3b82f6;color:#fff}
+.btn-blue:hover{background:#1d4ed8}
+
+/* RECALL CARDS */
+.recall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.recall-card{
+  border-radius:14px;padding:1.1rem;cursor:pointer;
+  border:2px solid #e5e7eb;background:#fff;
+  text-align:center;transition:all .2s;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+  position:relative;overflow:hidden;
+}
+.recall-card .front{pointer-events:none}
+.recall-card .back{display:none;pointer-events:none;font-size:12px;color:#374151;line-height:1.6}
+.recall-card.flipped .front{display:none}
+.recall-card.flipped .back{display:block}
+.recall-card:hover{border-color:#f97316;box-shadow:0 4px 14px rgba(249,115,22,.2)}
+.recall-card .rc-emoji{font-size:2rem;margin-bottom:6px}
+.recall-card .rc-label{font-size:13px;font-weight:800;color:#1a1a2e}
+.recall-card .rc-hint{font-size:11px;color:#94a3b8;margin-top:3px}
+.recall-card.flipped{border-color:#22c55e;background:#f0fdf4}
+
+/* SUMMARY TIPS */
+.tip-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.tip{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.tip .tip-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.tip .tip-text{font-size:13px;color:#374151;line-height:1.55}
+.tip .tip-text strong{color:#1a1a2e}
+
+@media(max-width:600px){.energy-grid{grid-template-columns:1fr 1fr}.sankey{gap:2px}.e-box{min-width:70px;font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⚡ Energy</h1>
+  <p class="sub">Year 7 Science · Types of Energy &amp; Energy Transfers</p>
+  <div class="pill-row">
+    <span class="pill">🔋 9 types of energy</span>
+    <span class="pill">⚡ Transfer diagrams</span>
+    <span class="pill">🧪 Quiz yourself</span>
+    <span class="pill">🃏 Flashcard recall</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sp('types')">🔋 Types of Energy</button>
+  <button class="tab" onclick="sp('transfers')">➡️ Transfers</button>
+  <button class="tab" onclick="sp('builder')">🏗️ Build a Diagram</button>
+  <button class="tab" onclick="sp('quiz')">🧪 Quiz</button>
+  <button class="tab" onclick="sp('recall')">🃏 Recall Cards</button>
+</div>
+
+<!-- ═══════════════════════ TYPES OF ENERGY ═══════════════════════════ -->
+<div class="pg on" id="pg-types">
+
+  <div class="section-title">Types of Energy</div>
+  <p class="section-sub">Energy comes in many different forms. Click any card to find out more! 👇</p>
+
+  <div class="energy-grid">
+    <button class="e-card chemical" onclick="showModal('chemical')">
+      <span class="emoji">🔋</span>
+      <h3>Chemical Energy</h3>
+      <p>Stored in bonds between atoms. Released by burning, eating, or reacting.</p>
+    </button>
+    <button class="e-card kinetic" onclick="showModal('kinetic')">
+      <span class="emoji">💨</span>
+      <h3>Kinetic Energy</h3>
+      <p>The energy of anything that is moving. More speed = more kinetic energy!</p>
+    </button>
+    <button class="e-card grav" onclick="showModal('grav')">
+      <span class="emoji">🏔️</span>
+      <h3>Gravitational Potential</h3>
+      <p>Stored energy due to height above the ground. Higher up = more stored.</p>
+    </button>
+    <button class="e-card thermal" onclick="showModal('thermal')">
+      <span class="emoji">🌡️</span>
+      <h3>Thermal Energy</h3>
+      <p>The energy stored in the movement and vibration of particles. Hot = more thermal energy.</p>
+    </button>
+    <button class="e-card sound" onclick="showModal('sound')">
+      <span class="emoji">🔊</span>
+      <h3>Sound Energy</h3>
+      <p>Carried by vibrations travelling through a material. You can hear it!</p>
+    </button>
+    <button class="e-card light" onclick="showModal('light')">
+      <span class="emoji">💡</span>
+      <h3>Light Energy</h3>
+      <p>Carried by electromagnetic waves. Can travel through space.</p>
+    </button>
+    <button class="e-card elastic" onclick="showModal('elastic')">
+      <span class="emoji">🏹</span>
+      <h3>Elastic Potential</h3>
+      <p>Stored when an object is stretched, compressed or bent.</p>
+    </button>
+    <button class="e-card nuclear" onclick="showModal('nuclear')">
+      <span class="emoji">⚛️</span>
+      <h3>Nuclear Energy</h3>
+      <p>Stored in the nucleus of atoms. Released in nuclear reactions (power stations, the Sun).</p>
+    </button>
+    <button class="e-card electric" onclick="showModal('electric')">
+      <span class="emoji">🔌</span>
+      <h3>Electrical Energy</h3>
+      <p>Carried by moving electric charges (electrons) through wires and circuits.</p>
+    </button>
+  </div>
+
+  <div class="conservation-box">
+    <div class="law">⚖️ The Big Rule: Conservation of Energy</div>
+    <p>Energy can NEVER be created or destroyed. It can only be <strong>transferred</strong> from one type to another, or from one place to another. The total amount of energy always stays the same.</p>
+  </div>
+
+  <div class="section-title">Energy Stores vs Energy Transfers</div>
+  <p class="section-sub">It helps to think about where energy is <em>stored</em> and how it is <em>moved</em>.</p>
+
+  <div class="energy-grid" style="grid-template-columns:1fr 1fr;max-width:560px">
+    <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:1.2rem;text-align:center">
+      <div style="font-size:2rem;margin-bottom:8px">🏦</div>
+      <h3 style="font-family:'Fredoka One';font-size:1.1rem;color:#1e40af;margin-bottom:6px">Energy STORES</h3>
+      <p style="font-size:12px;color:#1e40af;line-height:1.5">Where energy is held: chemical, gravitational potential, elastic potential, thermal, nuclear</p>
+    </div>
+    <div style="background:#fff9f5;border:2px solid #fed7aa;border-radius:14px;padding:1.2rem;text-align:center">
+      <div style="font-size:2rem;margin-bottom:8px">➡️</div>
+      <h3 style="font-family:'Fredoka One';font-size:1.1rem;color:#c2410c;margin-bottom:6px">Energy TRANSFERS</h3>
+      <p style="font-size:12px;color:#c2410c;line-height:1.5">How energy moves: mechanically (forces), electrically, by heating, by radiation (waves)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-emoji" id="m-emoji"></span>
+    <h2 class="modal-title" id="m-title"></h2>
+    <p class="modal-def" id="m-def"></p>
+    <div class="modal-examples">
+      <h4>Examples</h4>
+      <ul class="ex-list" id="m-examples"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ENERGY TRANSFERS ═══════════════════════════ -->
+<div class="pg" id="pg-transfers">
+
+  <div class="section-title">Energy Transfer Diagrams</div>
+  <p class="section-sub">These diagrams show energy moving from one store to another. We use coloured boxes and arrows. 🎨</p>
+
+  <!-- Campfire -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">🪵</span>Campfire burning</div>
+    <div class="sankey">
+      <div class="e-box chemical">🔋 Chemical<br><small>(wood)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box thermal">🌡️ Thermal<br><small>(heat)</small></div>
+        <div class="e-box light">💡 Light<br><small>(flames)</small></div>
+        <div class="e-box sound">🔊 Sound<br><small>(crackling)</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">⚠️ The useful energy here is heat and light. Sound energy is wasted — it's not what we wanted from the fire!</div>
+  </div>
+
+  <!-- Dropping a ball -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">⚽</span>Dropping a ball</div>
+    <div class="sankey">
+      <div class="e-box grav">🏔️ Gravitational<br>Potential</div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box kinetic">💨 Kinetic<br><small>(moving)</small></div>
+        <div class="e-box thermal">🌡️ Thermal<br><small>(wasted, air resistance)</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">💡 As the ball falls, gravitational potential energy converts to kinetic energy. Air resistance converts a tiny bit to thermal energy.</div>
+  </div>
+
+  <!-- Electric kettle -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">🫖</span>Electric kettle boiling water</div>
+    <div class="sankey">
+      <div class="e-box chemical">🔋 Chemical<br><small>(power station fuel)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div class="e-box electric">🔌 Electrical<br><small>(wires)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box thermal">🌡️ Thermal<br><small>✅ useful — heats water</small></div>
+        <div class="e-box sound">🔊 Sound<br><small>⚠️ wasted — bubbling</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">⚡ Electrical energy is transferred to the kettle by electricity. Inside the kettle, electrical energy converts to thermal energy (useful) and sound energy (wasted).</div>
+  </div>
+
+  <!-- Stretched elastic band -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">🏹</span>Stretched elastic band released</div>
+    <div class="sankey">
+      <div class="e-box elastic">🏹 Elastic<br>Potential</div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box kinetic">💨 Kinetic<br><small>(projectile)</small></div>
+        <div class="e-box sound">🔊 Sound<br><small>(snap!)</small></div>
+        <div class="e-box thermal">🌡️ Thermal<br><small>(air resistance)</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">🏹 Stretching the band stores elastic potential energy. When released, it converts mainly to kinetic energy of the projectile.</div>
+  </div>
+
+  <!-- Solar panel -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">☀️</span>Solar panel on a house</div>
+    <div class="sankey">
+      <div class="e-box nuclear">⚛️ Nuclear<br><small>(in the Sun)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div class="e-box light">💡 Light<br><small>(travels to Earth)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box electric">🔌 Electrical<br><small>✅ useful</small></div>
+        <div class="e-box thermal">🌡️ Thermal<br><small>⚠️ wasted</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">☀️ The Sun releases nuclear energy → light travels to Earth → solar panels convert light to electrical energy. Some is wasted as heat.</div>
+  </div>
+
+  <!-- Phone charging -->
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">📱</span>Charging a phone, then using it</div>
+    <div class="sankey">
+      <div class="e-box electric">🔌 Electrical</div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div class="e-box chemical">🔋 Chemical<br><small>(battery)</small></div>
+      <div class="arrow-connector"><span class="arrow-sym">→</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="e-box light">💡 Light<br><small>(screen)</small></div>
+        <div class="e-box sound">🔊 Sound<br><small>(speaker)</small></div>
+        <div class="e-box thermal">🌡️ Thermal<br><small>(wasted heat)</small></div>
+      </div>
+    </div>
+    <div class="transfer-note">📱 Charging stores electrical energy as chemical energy in the battery. When you use the phone, it converts back to light, sound, and some wasted heat.</div>
+  </div>
+
+  <!-- Useful vs wasted section -->
+  <div class="section-title" style="margin-top:28px">Useful vs Wasted Energy</div>
+  <p class="section-sub">Every energy transfer produces some useful energy AND some wasted energy (usually thermal).</p>
+
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">💡</span>Light bulb</div>
+    <div class="split-diag">
+      <div class="split-input electric">🔌<br>Electrical<br>Energy</div>
+      <div class="split-arrow">→</div>
+      <div class="split-outputs">
+        <div class="split-out useful">💡 Light energy <span class="useful-label">✅ USEFUL (5%)</span></div>
+        <div class="split-out wasted">🌡️ Thermal energy <span class="useful-label">⚠️ WASTED (95%)</span></div>
+      </div>
+    </div>
+    <div class="transfer-note">😱 A traditional bulb wastes 95% of energy as heat! LED bulbs are much more efficient — they waste much less.</div>
+  </div>
+
+  <div class="transfer-card">
+    <div class="transfer-title"><span class="icon">🚗</span>Car engine</div>
+    <div class="split-diag">
+      <div class="split-input chemical" style="background:linear-gradient(135deg,#ea6c04,#f97316)">🔋<br>Chemical<br>Energy</div>
+      <div class="split-arrow">→</div>
+      <div class="split-outputs">
+        <div class="split-out useful">💨 Kinetic energy <span class="useful-label">✅ USEFUL (25%)</span></div>
+        <div class="split-out wasted">🌡️ Thermal energy <span class="useful-label">⚠️ WASTED (75%)</span></div>
+      </div>
+    </div>
+    <div class="transfer-note">🚗 Most of the energy in petrol is wasted as heat! Engineers are always trying to make engines more efficient.</div>
+  </div>
+
+  <div class="conservation-box" style="margin-top:20px">
+    <div class="law">🔑 Key Rule: Energy is NEVER lost</div>
+    <p>Even "wasted" energy doesn't disappear — it is transferred to the surroundings as thermal energy, making them very slightly warmer. The total amount stays the same. Always.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ BUILD A DIAGRAM ═══════════════════════════ -->
+<div class="pg" id="pg-builder">
+
+  <div class="section-title">🏗️ Build a Transfer Diagram</div>
+  <p class="section-sub">Pick a scenario below to see its energy transfer diagram. Then practise drawing it yourself!</p>
+
+  <div class="builder">
+    <h3>Choose a scenario:</h3>
+    <select class="scenario-sel" id="scenario-sel" onchange="buildDiagram()">
+      <option value="">-- Pick a scenario --</option>
+      <option value="toaster">🍞 Toaster making toast</option>
+      <option value="guitar">🎸 Plucking a guitar string</option>
+      <option value="rollercoaster">🎢 Rollercoaster going down a hill</option>
+      <option value="candle">🕯️ Candle burning</option>
+      <option value="dynamo">🚴 Cyclist using a dynamo light</option>
+      <option value="rocket">🚀 Rocket launching</option>
+      <option value="windmill">💨 Wind turbine generating electricity</option>
+      <option value="muscle">💪 Human lifting a heavy box</option>
+    </select>
+    <div class="diagram-display" id="diagram-display">
+      <span style="color:#94a3b8;font-size:14px;font-weight:700">Your diagram will appear here...</span>
+    </div>
+    <div id="diagram-note" style="margin-top:10px;font-size:13px;color:#64748b;line-height:1.6;display:none;background:#f8fafc;border-radius:10px;padding:10px 14px;border-left:3px solid #e2e8f0"></div>
+  </div>
+
+  <!-- DIY challenge -->
+  <div class="section-title">✏️ Draw It Yourself!</div>
+  <p class="section-sub">Good scientists practise drawing diagrams from memory. Try these challenges:</p>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem 1.3rem;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;color:#1a1a2e">🍞 Challenge 1 — Toaster</div>
+      <p style="font-size:13px;color:#374151;line-height:1.55">Draw an energy transfer diagram for a toaster. Include: the energy store at the start, the type of transfer, and the energy stores at the end (useful AND wasted).</p>
+      <div style="margin-top:8px;font-size:12px;color:#94a3b8">Hint: Think about what a toaster needs to work and what it produces.</div>
+    </div>
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem 1.3rem;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;color:#1a1a2e">🎢 Challenge 2 — Rollercoaster</div>
+      <p style="font-size:13px;color:#374151;line-height:1.55">At the top of a rollercoaster, the cart has lots of gravitational potential energy. As it goes down and speeds up, what happens to that energy? Draw the full sequence of transfers from top to bottom.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem 1.3rem;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;color:#1a1a2e">🚀 Challenge 3 — Multi-step transfer</div>
+      <p style="font-size:13px;color:#374151;line-height:1.55">A nuclear power station generates electricity that powers a television. Can you draw the FULL energy transfer chain from nuclear energy all the way to light and sound from the TV? There are at least 4 steps!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ QUIZ ═══════════════════════════ -->
+<div class="pg" id="pg-quiz">
+
+  <div class="section-title">🧪 Quiz Time!</div>
+  <p class="section-sub">Test what you know about energy. Select your answer — you'll get instant feedback.</p>
+
+  <div id="quiz-wrap"></div>
+
+  <div class="score-banner" id="score-banner">
+    <div>🎉</div>
+    <div class="score-num" id="score-num"></div>
+    <div class="score-msg" id="score-msg"></div>
+    <div style="margin-top:14px"><button class="btn btn-orange" onclick="resetQuiz()">Try Again</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ RECALL CARDS ═══════════════════════════ -->
+<div class="pg" id="pg-recall">
+
+  <div class="section-title">🃏 Recall Cards</div>
+  <p class="section-sub">Click each card to flip it and reveal the answer. Test yourself — try to remember before you flip!</p>
+
+  <div class="recall-grid" id="recall-grid"></div>
+
+  <div style="text-align:center;margin-top:4px;margin-bottom:20px">
+    <button class="btn btn-blue" onclick="resetRecall()">🔄 Reset all cards</button>
+  </div>
+
+  <div class="section-title">Key Words to Know</div>
+  <div class="tip-list">
+    <div class="tip"><span class="tip-icon">⚡</span><div class="tip-text"><strong>Energy</strong> — the ability to do work or cause change. Energy is measured in joules (J).</div></div>
+    <div class="tip"><span class="tip-icon">🔋</span><div class="tip-text"><strong>Energy store</strong> — a place where energy is held, e.g. chemical store (battery), gravitational store (lifted object).</div></div>
+    <div class="tip"><span class="tip-icon">➡️</span><div class="tip-text"><strong>Energy transfer</strong> — energy moving from one store to another, e.g. chemical → thermal when wood burns.</div></div>
+    <div class="tip"><span class="tip-icon">✅</span><div class="tip-text"><strong>Useful energy</strong> — energy that ends up in the store we actually wanted, e.g. heat from a radiator.</div></div>
+    <div class="tip"><span class="tip-icon">⚠️</span><div class="tip-text"><strong>Wasted energy</strong> — energy that goes into a store we didn't want, usually thermal energy of the surroundings.</div></div>
+    <div class="tip"><span class="tip-icon">⚖️</span><div class="tip-text"><strong>Conservation of energy</strong> — energy cannot be created or destroyed. The total always stays the same.</div></div>
+    <div class="tip"><span class="tip-icon">🌡️</span><div class="tip-text"><strong>Thermal energy</strong> — the most common form of wasted energy. Makes the surroundings a tiny bit warmer.</div></div>
+    <div class="tip"><span class="tip-icon">📏</span><div class="tip-text"><strong>Joule (J)</strong> — the unit of energy. Named after James Prescott Joule. 1 kilojoule (kJ) = 1000 J.</div></div>
+  </div>
+</div>
+
+<script>
+/* ══ MODAL DATA ══ */
+var ENERGY_DATA={
+  chemical:{emoji:'🔋',title:'Chemical Energy',color:'#f97316',
+    def:'Energy stored in the chemical bonds between atoms and molecules. Released during chemical reactions — like burning, reacting with acid, or being digested in your body.',
+    examples:['Food — your body releases chemical energy from food','Batteries — store chemical energy, release it as electrical energy','Fuel (petrol, wood, gas) — burns to release thermal and light energy','Explosives — rapidly release large amounts of chemical energy']},
+  kinetic:{emoji:'💨',title:'Kinetic Energy',color:'#3b82f6',
+    def:'The energy of anything that is moving. The heavier an object and the faster it moves, the more kinetic energy it has.',
+    examples:['A moving car, train or aeroplane','Wind — moving air molecules carry kinetic energy','A thrown ball or a falling raindrop','Particles in a hot object vibrating (part of thermal energy)']},
+  grav:{emoji:'🏔️',title:'Gravitational Potential Energy',color:'#22c55e',
+    def:'Energy stored in an object because of its height above the ground. Lifting something up increases its gravitational potential energy. Dropping it releases that energy.',
+    examples:['A ball held high above the ground','Water stored in a reservoir at the top of a hill (hydroelectric power)','A diver standing on a diving board','A roller coaster at the top of a hill']},
+  thermal:{emoji:'🌡️',title:'Thermal Energy',color:'#ef4444',
+    def:'Energy stored in the random movement and vibration of all particles in an object. The hotter something is, the more thermal energy it has. Also called internal energy.',
+    examples:['A hot cup of tea','The Sun heating the Earth\'s surface','Steam in a radiator','Your own body (it\'s warm!)']},
+  sound:{emoji:'🔊',title:'Sound Energy',color:'#8b5cf6',
+    def:'Energy carried by vibrations passing through a material (solid, liquid or gas). Sound cannot travel through a vacuum — it needs particles to vibrate.',
+    examples:['Music from a speaker','Clapping hands together','Thunder during a storm','An engine revving']},
+  light:{emoji:'💡',title:'Light Energy',color:'#eab308',
+    def:'Energy carried by electromagnetic waves. Light can travel through a vacuum (which is how we get light from the Sun). Visible light is just one part of the electromagnetic spectrum.',
+    examples:['Sunlight reaching the Earth','Light from a candle flame','A laser pointer beam','Light from your phone screen']},
+  elastic:{emoji:'🏹',title:'Elastic Potential Energy',color:'#ec4899',
+    def:'Energy stored when an object is stretched, compressed or bent. When released, it converts to kinetic energy.',
+    examples:['A stretched elastic band','A compressed spring (in a clock or pen)','A bent archery bow','A bouncy ball being squashed on impact']},
+  nuclear:{emoji:'⚛️',title:'Nuclear Energy',color:'#06b6d4',
+    def:'Enormous amounts of energy stored in the nucleus of atoms. Released during nuclear fission (splitting atoms) or nuclear fusion (joining atoms, like in the Sun).',
+    examples:['The Sun — fusion reactions release nuclear energy as light and heat','Nuclear power stations use fission to generate electricity','Radioactive materials slowly release nuclear energy']},
+  electric:{emoji:'🔌',title:'Electrical Energy',color:'#6366f1',
+    def:'Energy carried by moving electric charges (electrons) through wires and circuits. Very easy to transfer over long distances, which is why we use it so much.',
+    examples:['Electricity in your home from the national grid','Current flowing through a circuit with a battery','Lightning — a massive discharge of electrical energy','An electric car motor']}
+};
+
+function showModal(type){
+  var d=ENERGY_DATA[type];
+  document.getElementById('m-emoji').textContent=d.emoji;
+  document.getElementById('m-title').textContent=d.title;
+  document.getElementById('m-title').style.color=d.color;
+  document.getElementById('m-def').textContent=d.def;
+  var ul=document.getElementById('m-examples');ul.innerHTML='';
+  d.examples.forEach(function(ex){var li=document.createElement('li');li.textContent=ex;ul.appendChild(li);});
+  document.getElementById('modal-overlay').classList.add('on');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-overlay')){
+    document.getElementById('modal-overlay').classList.remove('on');
+  }
+}
+
+/* ══ TABS ══ */
+function sp(id){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});
+  document.getElementById('pg-'+id).classList.add('on');
+  var m={types:0,transfers:1,builder:2,quiz:3,recall:4};
+  document.querySelectorAll('.tab')[m[id]].classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ══ BUILD-A-DIAGRAM ══ */
+var SCENARIOS={
+  toaster:{
+    steps:[
+      {label:'🔌 Electrical',cls:'electric'},
+      {arrow:true},
+      {multi:[{label:'🌡️ Thermal\n✅ useful (toast!)',cls:'thermal'},{label:'🌡️ Thermal\n⚠️ wasted (surroundings)',cls:'thermal'},{label:'🔊 Sound\n⚠️ wasted (click!)',cls:'sound'}]}
+    ],
+    note:'⚡ The toaster converts electrical energy to thermal energy — useful for toasting bread! A tiny amount is also wasted as sound (the pop) and heat to the surroundings.'
+  },
+  guitar:{
+    steps:[
+      {label:'💪 Chemical\n(muscles)',cls:'chemical'},
+      {arrow:true},
+      {label:'🏹 Elastic\n(string)',cls:'elastic'},
+      {arrow:true},
+      {multi:[{label:'🔊 Sound\n✅ useful',cls:'sound'},{label:'🌡️ Thermal\n⚠️ wasted',cls:'thermal'}]}
+    ],
+    note:'🎸 Your muscles use chemical energy → apply a force → stretch the string (elastic potential) → string vibrates → sound energy! Some thermal energy is wasted through air resistance.'
+  },
+  rollercoaster:{
+    steps:[
+      {label:'🏔️ Gravitational\nPotential\n(at top)',cls:'grav'},
+      {arrow:true},
+      {label:'💨 Kinetic\n(speeding up)',cls:'kinetic'},
+      {arrow:true},
+      {multi:[{label:'💨 Kinetic\n✅ (still moving)',cls:'kinetic'},{label:'🌡️ Thermal\n⚠️ (friction)',cls:'thermal'},{label:'🔊 Sound\n⚠️ (noise)',cls:'sound'}]}
+    ],
+    note:'🎢 At the top: maximum GPE, minimum KE. At the bottom: minimum GPE, maximum KE. Friction converts some energy to thermal and sound energy throughout.'
+  },
+  candle:{
+    steps:[
+      {label:'🔋 Chemical\n(wax)',cls:'chemical'},
+      {arrow:true},
+      {multi:[{label:'🌡️ Thermal\n✅ useful (heat)',cls:'thermal'},{label:'💡 Light\n✅ useful (flame)',cls:'light'},{label:'🔊 Sound\n⚠️ wasted',cls:'sound'}]}
+    ],
+    note:'🕯️ Burning is a chemical reaction that releases energy. Most is transferred as thermal and light energy. A tiny amount is wasted as sound (the faint hiss of the flame).'
+  },
+  dynamo:{
+    steps:[
+      {label:'🔋 Chemical\n(food)',cls:'chemical'},
+      {arrow:true},
+      {label:'💨 Kinetic\n(cycling)',cls:'kinetic'},
+      {arrow:true},
+      {label:'🔌 Electrical\n(dynamo)',cls:'electric'},
+      {arrow:true},
+      {multi:[{label:'💡 Light\n✅ useful',cls:'light'},{label:'🌡️ Thermal\n⚠️ wasted',cls:'thermal'}]}
+    ],
+    note:'🚴 Food gives you chemical energy → you pedal (kinetic energy) → dynamo converts movement to electricity → light! A longer energy chain but conservation still applies throughout.'
+  },
+  rocket:{
+    steps:[
+      {label:'🔋 Chemical\n(rocket fuel)',cls:'chemical'},
+      {arrow:true},
+      {multi:[{label:'💨 Kinetic\n✅ (rocket moving)',cls:'kinetic'},{label:'🏔️ Gravitational\n✅ (gaining height)',cls:'grav'},{label:'🌡️ Thermal\n⚠️ (exhaust gases)',cls:'thermal'},{label:'🔊 Sound\n⚠️ (roar!)',cls:'sound'}]}
+    ],
+    note:'🚀 Burning rocket fuel releases enormous amounts of chemical energy. Most becomes kinetic and gravitational potential energy. Huge amounts are also wasted as thermal energy and sound!'
+  },
+  windmill:{
+    steps:[
+      {label:'💨 Kinetic\n(wind)',cls:'kinetic'},
+      {arrow:true},
+      {label:'💨 Kinetic\n(turbine blades)',cls:'kinetic'},
+      {arrow:true},
+      {multi:[{label:'🔌 Electrical\n✅ useful',cls:'electric'},{label:'🌡️ Thermal\n⚠️ (friction)',cls:'thermal'},{label:'🔊 Sound\n⚠️ (whoosh!)',cls:'sound'}]}
+    ],
+    note:'💨 Wind (kinetic energy) turns the turbine blades (kinetic energy) which drive a generator to produce electrical energy. Some is wasted as thermal energy in the bearings and sound.'
+  },
+  muscle:{
+    steps:[
+      {label:'🔋 Chemical\n(food/ATP)',cls:'chemical'},
+      {arrow:true},
+      {multi:[{label:'💨 Kinetic\n✅ (lifting movement)',cls:'kinetic'},{label:'🏔️ Gravitational\n✅ (box raised up)',cls:'grav'},{label:'🌡️ Thermal\n⚠️ (body heat)',cls:'thermal'}]}
+    ],
+    note:'💪 Your muscles convert chemical energy (from food, via ATP) into kinetic energy (movement) and gravitational potential energy (the box is now higher up). You also get warm — that\'s wasted thermal energy!'
+  }
+};
+
+function buildDiagram(){
+  var sel=document.getElementById('scenario-sel').value;
+  var display=document.getElementById('diagram-display');
+  var note=document.getElementById('diagram-note');
+  if(!sel){display.innerHTML='<span style="color:#94a3b8;font-size:14px;font-weight:700">Your diagram will appear here...</span>';note.style.display='none';return;}
+  var s=SCENARIOS[sel];
+  display.innerHTML='';
+  s.steps.forEach(function(step){
+    if(step.arrow){
+      var a=document.createElement('div');
+      a.className='arrow-connector';
+      a.innerHTML='<span class="arrow-sym">→</span>';
+      display.appendChild(a);
+    } else if(step.multi){
+      var col=document.createElement('div');
+      col.style.display='flex';col.style.flexDirection='column';col.style.gap='6px';
+      step.multi.forEach(function(m){
+        var b=document.createElement('div');
+        b.className='e-box '+m.cls;
+        b.innerHTML=m.label.replace(/\n/g,'<br>');
+        b.style.fontSize='11px';b.style.minWidth='90px';
+        col.appendChild(b);
+      });
+      display.appendChild(col);
+    } else {
+      var box=document.createElement('div');
+      box.className='e-box '+step.cls;
+      box.innerHTML=step.label.replace(/\n/g,'<br>');
+      box.style.fontSize='12px';
+      display.appendChild(box);
+    }
+  });
+  note.textContent=s.note;note.style.display='block';
+}
+
+/* ══ QUIZ DATA ══ */
+var QUIZ_QS=[
+  {q:'Which energy store does a stretched spring have?',os:['Kinetic energy','Elastic potential energy','Thermal energy','Gravitational potential energy'],c:1,fb:'A stretched spring is deformed — it stores elastic potential energy. When released, this converts to kinetic energy.'},
+  {q:'A ball is thrown upward. As it rises, which energy transfer is happening?',os:['Thermal → kinetic','Kinetic → gravitational potential','Gravitational → kinetic','Chemical → kinetic'],c:1,fb:'As the ball moves upward and slows down, its kinetic energy converts to gravitational potential energy (stored at height). At the top, it has maximum GPE and minimum KE.'},
+  {q:'What energy does a battery store?',os:['Electrical energy','Kinetic energy','Chemical energy','Thermal energy'],c:2,fb:'A battery stores chemical energy. When connected to a circuit, chemical reactions release this energy as electrical energy (moving charges).'},
+  {q:'Which of these is an example of WASTED energy in a light bulb?',os:['Light energy from the bulb','Heat transferred to the room','Electrical energy flowing in','Chemical energy in the wires'],c:1,fb:'A light bulb is designed to produce light — that\'s the useful energy. Thermal energy (heat) released to the room is wasted energy. Traditional bulbs waste about 95% as heat!'},
+  {q:'Conservation of energy means that energy can be...',os:['Created from nothing if you try hard enough','Destroyed if you cool it enough','Transferred between stores but never created or destroyed','Only found inside batteries'],c:2,fb:'The law of conservation of energy: energy cannot be created or destroyed. It can only be transferred from one store to another. The total always stays the same.'},
+  {q:'A skydiver jumps from a plane. As they fall, their gravitational potential energy converts mainly to...',os:['Nuclear energy','Sound energy','Kinetic energy (and some thermal from air resistance)','Light energy'],c:2,fb:'As the skydiver falls, GPE → kinetic energy (they speed up). Air resistance also converts some kinetic energy to thermal energy of the air. At terminal velocity, all GPE converts to thermal.'},
+  {q:'Which type of energy is carried by vibrations in a material?',os:['Light energy','Sound energy','Electrical energy','Kinetic energy'],c:1,fb:'Sound is carried by longitudinal vibrations travelling through a medium (solid, liquid or gas). Sound CANNOT travel through a vacuum — it needs particles to vibrate.'},
+  {q:'A solar panel converts light energy mainly into...',os:['Chemical energy','Gravitational potential energy','Electrical energy','Sound energy'],c:2,fb:'Solar panels (photovoltaic cells) convert light energy from the Sun directly into electrical energy. Some is wasted as thermal energy.'},
+  {q:'Which of these has the MOST gravitational potential energy?',os:['A ball on the floor','A ball held 1 m above the ground','A ball held 5 m above the ground','A ball rolling along the ground'],c:2,fb:'Gravitational potential energy depends on height. The higher above the ground, the more GPE. So 5 m > 1 m > 0 m. A rolling ball has kinetic energy, not gravitational PE.'},
+  {q:'When you eat food, what energy transfer happens during digestion?',os:['Kinetic → thermal','Chemical → kinetic + thermal (for body functions)','Light → chemical','Gravitational → electrical'],c:1,fb:'Food stores chemical energy. Your body breaks it down (digestion) and uses the released energy to keep you warm (thermal), move your muscles (kinetic), and power all body functions.'}
+];
+
+var quizState=[];
+function buildQuiz(){
+  var c=document.getElementById('quiz-wrap');c.innerHTML='';
+  quizState=QUIZ_QS.map(function(){return false;});
+  QUIZ_QS.forEach(function(q,i){
+    var d=document.createElement('div');d.className='quiz-q';
+    var h='<div class="q-num">Question '+(i+1)+' of '+QUIZ_QS.length+'</div>'
+      +'<div class="q-text">'+q.q+'</div>'
+      +'<div class="opts">';
+    q.os.forEach(function(o,j){
+      h+='<button class="opt" onclick="chkQ('+i+','+j+',this)">'+String.fromCharCode(65+j)+') '+o+'</button>';
+    });
+    h+='</div><div class="q-feedback" id="qf-'+i+'"></div>';
+    d.innerHTML=h;c.appendChild(d);
+  });
+  document.getElementById('score-banner').classList.remove('on');
+}
+
+function chkQ(qi,choice,btn){
+  var q=QUIZ_QS[qi];
+  btn.closest('.opts').querySelectorAll('.opt').forEach(function(b){b.disabled=true});
+  var fb=document.getElementById('qf-'+qi);fb.classList.add('on');
+  if(choice===q.c){btn.classList.add('correct');fb.className='q-feedback on ok';fb.innerHTML='✓ Correct! '+q.fb;quizState[qi]=true;}
+  else{btn.classList.add('wrong');btn.closest('.opts').querySelectorAll('.opt')[q.c].classList.add('show-correct');fb.className='q-feedback on bad';fb.innerHTML='✗ Not quite. '+q.fb;}
+  if(quizState.filter(function(v){return v!==false}).length===QUIZ_QS.length){showScore();}
+}
+
+function showScore(){
+  var right=quizState.filter(function(v){return v===true}).length;
+  var pct=Math.round(right/QUIZ_QS.length*100);
+  document.getElementById('score-num').textContent=right+'/'+QUIZ_QS.length+' ('+pct+'%)';
+  var msgs=['Keep practising — re-read the energy types page! 💪','Good effort! Review any questions you got wrong. 📖','Really solid work! 🌟','Brilliant — you\'ve got this! ⭐','AMAZING! Full marks! 🏆'];
+  var mi=Math.floor(pct/25);if(mi>4)mi=4;
+  document.getElementById('score-msg').textContent=msgs[mi];
+  document.getElementById('score-banner').classList.add('on');
+  document.getElementById('score-banner').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetQuiz(){buildQuiz();}
+
+/* ══ RECALL CARDS ══ */
+var RECALL=[
+  {emoji:'🔋',label:'Chemical Energy',hint:'Tap to see definition & examples',back:'Stored in bonds between atoms. Examples: food, batteries, fuel (wood, petrol, gas).'},
+  {emoji:'💨',label:'Kinetic Energy',hint:'Tap to see definition & examples',back:'Energy of anything moving. More speed and more mass = more kinetic energy. Examples: car, wind, running.'},
+  {emoji:'🏔️',label:'Gravitational PE',hint:'Tap to see definition & examples',back:'Stored by height above ground. Higher up = more stored. Examples: a lifted ball, water in a reservoir.'},
+  {emoji:'🌡️',label:'Thermal Energy',hint:'Tap to see definition & examples',back:'Stored in vibrating particles. Hotter = more thermal energy. Also called internal energy.'},
+  {emoji:'🔊',label:'Sound Energy',hint:'Tap to see definition & examples',back:'Carried by vibrations through a material. Cannot travel through a vacuum. Examples: music, thunder.'},
+  {emoji:'💡',label:'Light Energy',hint:'Tap to see definition & examples',back:'Carried by electromagnetic waves. Can travel through vacuum. Examples: sunlight, candle flame, phone screen.'},
+  {emoji:'🏹',label:'Elastic PE',hint:'Tap to see definition & examples',back:'Stored when stretched, compressed or bent. Released as kinetic energy. Examples: spring, elastic band, bow.'},
+  {emoji:'⚛️',label:'Nuclear Energy',hint:'Tap to see definition & examples',back:'Stored in atomic nuclei. Released in fission or fusion. Powers the Sun and nuclear power stations.'},
+  {emoji:'🔌',label:'Electrical Energy',hint:'Tap to see definition & examples',back:'Carried by moving electrons through circuits. Easy to transfer long distances. Powers most devices.'},
+  {emoji:'⚖️',label:'Conservation of Energy',hint:'Tap to recall the big rule',back:'Energy cannot be created or destroyed. It can only be transferred from one store to another. The total stays the same.'},
+  {emoji:'✅',label:'Useful energy',hint:'Tap to recall definition',back:'Energy transferred to the store we actually wanted. Example: thermal energy in a radiator heating a room.'},
+  {emoji:'⚠️',label:'Wasted energy',hint:'Tap to recall definition',back:'Energy that goes into an unwanted store — usually thermal energy of the surroundings. Example: heat from a light bulb.'},
+];
+
+function buildRecall(){
+  var g=document.getElementById('recall-grid');g.innerHTML='';
+  RECALL.forEach(function(r,i){
+    var card=document.createElement('div');card.className='recall-card';
+    card.innerHTML='<div class="front"><div class="rc-emoji">'+r.emoji+'</div><div class="rc-label">'+r.label+'</div><div class="rc-hint">'+r.hint+'</div></div><div class="back">'+r.back+'</div>';
+    card.onclick=function(){this.classList.toggle('flipped')};
+    g.appendChild(card);
+  });
+}
+function resetRecall(){document.querySelectorAll('.recall-card').forEach(function(c){c.classList.remove('flipped')});}
+
+buildQuiz();buildRecall();
+</script>
+</body>
+</html>
